@@ -36,6 +36,7 @@
       this.song = new Audio('song1.mp3');
       this.song.loop = true;
       this.song.preload = 'auto';
+      this.song.muted = true;
     }
 
     ensureContext() {
@@ -106,6 +107,7 @@
     toggleAmbient() {
       this.ambientEnabled = !this.ambientEnabled;
       if (this.ambientEnabled) {
+        this.song.muted = false;
         this.song.play().catch(() => {});
       } else {
         this.song.pause();
@@ -266,9 +268,13 @@
     sound.song.play().catch(() => {});
 
     const unlockMusic = () => {
-      if (sound.ambientEnabled) sound.song.play().catch(() => {});
+      if (sound.ambientEnabled) {
+        sound.song.muted = false;
+        sound.song.play().catch(() => {});
+      }
     };
     document.addEventListener('pointerdown', unlockMusic, { once: true });
+    document.addEventListener('keydown', unlockMusic, { once: true });
 
     soundBtn.addEventListener('click', () => {
       const isOn = sound.toggleAmbient();
